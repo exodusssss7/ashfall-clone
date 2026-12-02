@@ -1,5 +1,7 @@
 # The Alive Horde v1.9.10 test release
 
+Play it in the browser: https://exodusssss7.github.io/ashfall-clone/
+
 Browser and Android test release from the main game, not the separate TEST 1 or TEST 2 snapshots.
 
 The world audit is incomplete. At publication preparation, 88 of 127 local one-way tunnel routes had been checked. Return travel, sidewalls, first-person clearance and connected-world coverage remain incomplete. This is not a fully checked final release. Android installation and phone performance have not been tested here.
