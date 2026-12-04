@@ -1,3 +1,4 @@
+import { CAMP_SPAWN, NEW_RUN_START_MINUTES } from './spawnPoint';
 import { removeObsoleteGuardhouseEntities } from './tunnelGuardhouseRepair';
 import { footstepSurfaceForTile } from './footstepSurfaces';
 import { BED_REST_COOLDOWN_SECONDS, formatRestCooldown, tickRestCooldown } from './restCooldown';
@@ -750,10 +751,10 @@ export class SurvivalEngine {
     this.playerWaterRippleTimer = 0;
     this.zombieWaterRippleTimer = 0;
     const world = generateWorld(1994);
-    const effectiveSpawnX = spawnOverride ? spawnOverride.x : world.spawnX;
-    const effectiveSpawnY = spawnOverride ? spawnOverride.y : world.spawnY;
-    this.worldSpawnX = world.spawnX;
-    this.worldSpawnY = world.spawnY;
+    const effectiveSpawnX = spawnOverride ? spawnOverride.x : CAMP_SPAWN.x;
+    const effectiveSpawnY = spawnOverride ? spawnOverride.y : CAMP_SPAWN.y;
+    this.worldSpawnX = CAMP_SPAWN.x;
+    this.worldSpawnY = CAMP_SPAWN.y;
     this.nextVehicleIdRef = { nextId: 100 };
     this.worldStore = world.worldStore;
     this.worldStore.pendingSpawns = [];
@@ -791,7 +792,7 @@ export class SurvivalEngine {
       effectiveSpawnX,
       effectiveSpawnY,
       0,
-      titleMode ? 17 * 60 + 45 : 8 * 60 + 30,
+      titleMode ? 17 * 60 + 45 : NEW_RUN_START_MINUTES,
       sampleBiomeAt(this.worldStore.seed, Math.floor(effectiveSpawnX), Math.floor(effectiveSpawnY)),
       this.player.elevation,
       this.forcedWeather
@@ -814,7 +815,7 @@ export class SurvivalEngine {
     for (const p of this.particles) p.active = false;
 
     this.day = 1;
-    this.timeMinutes = titleMode ? 17 * 60 + 45 : 8 * 60 + 30;
+    this.timeMinutes = titleMode ? 17 * 60 + 45 : NEW_RUN_START_MINUTES;
     this.kills = 0;
     this.score = 0;
     this.scoredLootSources.clear();
@@ -951,7 +952,7 @@ export class SurvivalEngine {
     return true;
   }
 
-  /** Normal-mode death: wake up at the crossroads camp, gear kept, next morning. */
+  /** Normal-mode death: wake up at the spawn camp, gear kept, next morning. */
   respawnSafe(fromGesture = true): void {
     if (this.hardcore) return;
     if (fromGesture) {
@@ -1021,7 +1022,7 @@ export class SurvivalEngine {
     this.setPhase('playing');
     this.clearInputs();
     this.autosaveTimer = AUTOSAVE_INTERVAL_SECONDS;
-    this.showBanner('YOU WAKE AT THE CROSSROADS CAMP · GEAR RECOVERED', 3.2);
+    this.showBanner('YOU WAKE AT THE CAMP FIRE · GEAR RECOVERED', 3.2);
     this.saveNow();
     this.emitHud();
     this.render();
